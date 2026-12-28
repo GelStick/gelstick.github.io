@@ -35,7 +35,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 12px;
-  background-image: url("https://274418.selcdn.ru/cv08300-33250f0d-0664-43fc-9dbf-9d89738d114e/uploads/801625/1e2d62d4-b2b2-4078-b39b-0fb8b74c9f88.webp");
+  background-image: var(--gs-default-tile,none);
   background-size: cover;
   box-shadow: 0 8px 22px rgba(34, 29, 22, 0.18);
   text-decoration: none;
