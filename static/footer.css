@@ -1,0 +1,135 @@
+
+
+  .footerWrapper {
+    --footer-accent: #c47a32;
+    --footer-text: #7a7770;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 30px 24px;
+    width: 100%;
+
+    text-align: center;
+    color: var(--footer-text);
+    font-family: "Lora", Georgia, serif !important;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .footerWrapper * {
+    box-sizing: border-box;
+    font-family: "Lora", Georgia, serif !important;
+  }
+
+  .footerWrapper a {
+    color: var(--footer-text) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease-in-out;
+  }
+
+  .footerWrapper a:hover,
+  .footerWrapper a:focus-visible {
+    color: var(--footer-accent) !important;
+  }
+
+  .footerCopyright {
+    white-space: nowrap;
+  }
+
+  .footerDivider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 16px;
+    background: #c4b5a1;
+  }
+
+  .footerLinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .footerLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .footerLink svg {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--footer-accent);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .footerLink:hover svg {
+    transform: translateY(-1px);
+  }
+
+  /* =========================
+     МОБИЛЬНАЯ ВЕРСИЯ
+  ========================= */
+
+  @media screen and (max-width: 600px) {
+
+    .footerWrapper {
+      padding: 24px 10px;
+      gap: 10px;
+    }
+
+    .footerLinks {
+      gap: 12px;
+    }
+
+    .footerLink {
+      min-height: 36px;
+    }
+
+  }
+
+  @media screen and (max-width: 340px) {
+
+    .footerWrapper {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footerDivider {
+      display: none;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .footerWrapper a,
+    .footerLink svg {
+      transition: none;
+    }
+
+    .footerLink:hover svg {
+      transform: none;
+    }
+
+  }
+
+
+/* Footer can contain additional links; wrap without changing the original colors. */
+.footerLinks{flex-wrap:wrap;min-width:0;max-width:100%}
+.footerLink{white-space:normal;overflow-wrap:anywhere}
+
+/* Only newly uploaded footer icons use this rule; existing buttons and colors are unchanged. */
+.footerLink .footerCustomIcon{
+  display:block;flex-shrink:0;width:16px;height:16px;object-fit:contain;
+}

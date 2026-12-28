@@ -1,0 +1,12 @@
+/* 2.9.7: long user-defined names, narrow phones, and accessible wrapping. */
+@media (max-width: 800px) {
+  .headerInner,.headerNav { max-width:100%; }
+  .headerNavLink { max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; }
+}
+@media (max-width: 600px) {
+  .mainPageCardText,.postTitle,.slideTitle,.article-header h1,
+  .footerCopyright,.footerLink { overflow-wrap:anywhere; }
+  .footerWrapper { flex-wrap:wrap; }
+  .postWrapper,.postContent,.postImageWrapper { min-width:0; }
+  .article-body pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+}

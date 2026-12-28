@@ -1,0 +1,108 @@
+/* Opt-in GelStick appearance. Existing pages without gsTheme/custom assets retain their CSS. */
+.gsLogoImage{display:block;max-height:56px;max-width:min(260px,60vw);width:auto;height:auto;object-fit:contain}
+.gsTileArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none}
+.gsTileArt+.mainPageCardText{position:relative;z-index:1}
+html.gsTheme,html.gsTheme body{background:var(--gs-background);color:var(--gs-text)}
+.gsTheme .headerWrapper{background:var(--gs-surface);border-color:var(--gs-line)}
+.gsTheme .headerLogo,.gsTheme .headerNavLink,.gsTheme .article-header h1{color:var(--gs-text)}
+.gsTheme .headerNavLink:hover,.gsTheme .headerNavLinkActive,.gsTheme .mainPageCard:hover .mainPageCardText{color:var(--gs-accent)}
+.gsTheme .headerNavLink::after,.gsTheme .postReadMore::after{background:var(--gs-accent)}
+.gsTheme .filterButton,.gsTheme .navButton,.gsTheme .paginationButton,.gsTheme .backToTopButton{background:var(--gs-surface);color:var(--gs-text);border-color:var(--gs-line)}
+.gsTheme .filterButton:hover,.gsTheme .filterButtonActive,.gsTheme .navButton:hover,.gsTheme .paginationButton:hover:not(:disabled),.gsTheme .paginationButtonActive,.gsTheme .backToTopButton:hover{color:var(--gs-accent);border-color:var(--gs-accent)}
+.gsTheme .paginationButton:disabled{color:var(--gs-muted);border-color:var(--gs-line)}
+.gsTheme .postWrapper{border-color:var(--gs-line)}
+.gsTheme .postImageWrapper,.gsTheme .article-body blockquote,.gsTheme .legacy-note{background:var(--gs-surface)}
+.gsTheme .postDescription,.gsTheme .article-header time,.gsTheme .postReadMoreDisabled,.gsTheme .postInfo,.gsTheme .postRatingScore,.gsTheme .postsGridEmptyVisible,.gsTheme .paginationDots{color:var(--gs-muted)}
+.gsTheme .postReadMore:not(.postReadMoreDisabled),.gsTheme .article-body a,.gsTheme .slideText a{color:var(--gs-accent)}
+.gsTheme .footerWrapper{--footer-text:var(--gs-muted);--footer-accent:var(--gs-accent)}
+.gsTheme .footerDivider{background:var(--gs-line)}
+.gsTheme .sliderSection,.gsTheme .sliderWrapper{--gelstick-year:var(--gs-accent);--gelstick-muted:var(--gs-muted)}
+.gsTheme .gs404{--gs404-ink:var(--gs-text);--gs404-muted:var(--gs-muted);--gs404-accent:var(--gs-accent);--gs404-paper:var(--gs-background)}
+.gsTheme .gs404__title{color:var(--gs-text)}
+.gsTheme .gs404__description{color:var(--gs-muted)}
+.gsTheme .gs404__filterButton{background:var(--gs-surface);color:var(--gs-text)!important;border-color:var(--gs-line)}
+.gsTheme .gs404__filterButton:hover,.gsTheme .gs404__filterButton:focus-visible,.gsTheme .gs404__filterButton--primary{color:var(--gs-accent)!important;border-color:var(--gs-accent)}
+.gsTheme .gs404__question{color:var(--gs-accent)}
+.gsTheme .scenarioBookSection,.gsTheme .gsScenarioArticle,.gsTheme .gsAladArticle{--accent:var(--gs-accent);--text:var(--gs-text);--muted:var(--gs-muted);--line:var(--gs-line);--bg:var(--gs-surface)}
+.gsTheme .scenarioBookSection .scenarioBookDescription{color:var(--gs-muted)}
+/* Custom uploaded particles retain the previous animation. */
+.gsSnow.gsParticleImages{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.gsSnow.gsParticleImages span{position:absolute;left:var(--x);top:-48px;width:var(--size);height:var(--size);opacity:.78;animation:gsSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}
+.gsSnow.gsParticleImages img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@keyframes gsSnowFall{0%{transform:translate3d(-10px,-30px,0) rotate(0deg)}100%{transform:translate3d(36px,calc(100vh + 65px),0) rotate(140deg)}}
+@media(max-width:600px){.gsSnow.gsParticleImages span:nth-child(n+17){display:none}}
+
+/* СНЕГОПАД GELSTICK — стиль из предоставленного кода. */
+#gelstickSnow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;
+  contain: layout style paint;
+}
+#gelstickSnow .snowflake {
+  position: absolute;
+  top: -45px;
+  left: 0;
+  display: block;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  color: var(--snow-color);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: gelstickSnowFall var(--snow-duration)
+    linear var(--snow-delay) infinite;
+}
+#gelstickSnow .snowflakeBack {
+  border-radius: 50%;
+  background: currentColor;
+  filter: blur(0.4px);
+}
+#gelstickSnow .snowflakeMiddle {
+  filter: drop-shadow(0 1px 1px rgba(50, 75, 95, 0.08));
+}
+#gelstickSnow .snowflakeFront {
+  filter: blur(0.35px) drop-shadow(0 1px 2px rgba(50, 75, 95, 0.08));
+}
+#gelstickSnow .snowflake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes gelstickSnowFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% { opacity: var(--snow-opacity); }
+  25% {
+    transform: translate3d(var(--snow-sway), 25vh, 0)
+      rotate(var(--snow-rotate-quarter));
+  }
+  50% {
+    transform: translate3d(var(--snow-sway-reverse), 50vh, 0)
+      rotate(var(--snow-rotate-half));
+  }
+  75% {
+    transform: translate3d(var(--snow-sway), 75vh, 0)
+      rotate(var(--snow-rotate-three));
+  }
+  92% { opacity: var(--snow-opacity); }
+  100% {
+    transform: translate3d(var(--snow-drift), calc(100vh + 100px), 0)
+      rotate(var(--snow-rotate));
+    opacity: 0;
+  }
+}
+#gelstickSnow.snowPaused .snowflake { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  #gelstickSnow, .gsSnow.gsParticleImages { display: none; }
+}
+@media print {
+  #gelstickSnow, .gsSnow.gsParticleImages { display: none; }
+}

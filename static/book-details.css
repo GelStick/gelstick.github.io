@@ -1,0 +1,615 @@
+
+.gsScenarioArticle {
+  --accent: #c47a32;
+  --text: #17202a;
+  --muted: #5f5a55;
+  --line: #d8cfc1;
+  --bg: #f8f7f3;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0 24px;
+  font-family: 'Lora', Georgia, serif !important;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.gsScenarioArticle,
+.gsScenarioArticle *,
+.gsScenarioArticle *::before,
+.gsScenarioArticle *::after,
+.gsScenarioArticle li::marker {
+  box-sizing: border-box;
+  font-family: 'Lora', Georgia, serif !important;
+}
+
+.gsScenarioArticle p {
+  font: inherit;
+  color: var(--muted);
+  margin: 0 0 15px;
+  text-align: justify;
+  text-align-last: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.gsScenarioArticle p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   НАВИГАЦИЯ И ПЛОЩАДКИ
+\========================= */
+
+.gsScenarioArticle .gsReading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gsScenarioArticle .gsReading > .gsBackButton {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 40px;
+}
+
+.gsScenarioArticle .gsButtons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.gsScenarioArticle .gsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text) !important;
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition:
+    color .2s ease-in-out,
+    border-color .2s ease-in-out;
+}
+
+.gsScenarioArticle .gsButton:hover,
+.gsScenarioArticle .gsButton:focus-visible {
+  color: var(--accent) !important;
+  border-color: var(--accent);
+}
+
+/* =========================
+   РАСКРЫВАЮЩИЕСЯ БЛОКИ
+\========================= */
+
+.gsScenarioArticle .gsAccordion {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  margin: 0 0 8px;
+}
+
+.gsScenarioArticle .gsAccordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: color .2s ease-in-out;
+}
+
+.gsScenarioArticle .gsAccordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gsScenarioArticle .gsAccordion > summary::after {
+  content: '';
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition:
+    transform .2s ease-in-out,
+    color .2s ease-in-out;
+  margin-right: 3px;
+}
+
+.gsScenarioArticle .gsAccordion[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+  color: var(--accent);
+}
+
+.gsScenarioArticle .gsAccordion[open],
+.gsScenarioArticle .gsAccordion:hover {
+  border-color: var(--accent);
+}
+
+.gsScenarioArticle .gsAccordion[open] > summary,
+.gsScenarioArticle .gsAccordion > summary:hover,
+.gsScenarioArticle .gsAccordion > summary:focus-visible {
+  color: var(--accent);
+}
+
+.gsScenarioArticle .gsAccordion > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.gsScenarioArticle .gsAccordionContent {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* =========================
+   ЗАГОЛОВКИ И ПЕРСОНАЖИ
+\========================= */
+
+.gsScenarioArticle h3 {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.gsScenarioArticle .gsMeta {
+  color: #77716a;
+  font-size: 14px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.gsScenarioArticle .gsHero {
+  padding: 0 0 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gsScenarioArticle .gsHero:last-child {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.gsScenarioArticle .gsPortrait {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 0 15px;
+}
+
+.gsScenarioArticle ol {
+  padding-left: 25px;
+  margin: 10px 0 15px;
+  color: var(--muted);
+}
+
+.gsScenarioArticle li {
+  margin: 4px 0;
+}
+
+/* =========================
+   ПОСТОЯННО ОТКРЫТАЯ АННОТАЦИЯ
+\========================= */
+
+.gsScenarioArticle .gsIntro {
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  margin: 0 0 8px;
+}
+
+.gsScenarioArticle .gsIntroTitle {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* =========================
+   ГОРИЗОНТАЛЬНЫЙ ПОСТЕР
+\========================= */
+
+.gsScenarioArticle .gsBookBanner {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0 0 16px;
+}
+
+/* =========================
+   ПРЕДМЕТЫ ИЗ КНИГИ
+\========================= */
+
+.gsScenarioArticle .gsObject {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 0 0 16px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gsScenarioArticle .gsObject:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.gsScenarioArticle .gsObjectIcon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gsScenarioArticle .gsObject h3 {
+  margin-bottom: 8px;
+}
+
+/* =========================
+   МАРШРУТЫ ГЕРОЕВ
+\========================= */
+
+.gsScenarioArticle .gsMetro {
+  --metro: #398b59;
+  list-style: none !important;
+  margin: 20px auto 16px;
+  padding: 0;
+  max-width: 480px;
+}
+
+.gsScenarioArticle .gsMetro > li {
+  position: relative;
+  margin: 0 !important;
+  padding: 0 0 18px 38px;
+  min-height: 38px;
+  list-style: none !important;
+  line-height: 1.4;
+}
+
+.gsScenarioArticle .gsMetro > li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: -10px;
+  width: 4px;
+  background: var(--metro);
+  border-radius: 2px;
+}
+
+.gsScenarioArticle .gsMetro > li:last-child {
+  padding-bottom: 0;
+  min-height: 0;
+}
+
+.gsScenarioArticle .gsMetro > li:last-child::before {
+  display: none;
+}
+
+.gsScenarioArticle .gsMetro > li::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  top: 5px;
+  left: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--metro);
+  background: var(--bg);
+}
+
+.gsScenarioArticle .gsMetro > li.gsMetroKey::after {
+  top: 2px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+}
+
+.gsScenarioArticle .gsMetroName {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.gsScenarioArticle .gsMetroKey .gsMetroName {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.gsScenarioArticle .gsMetroNote {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.gsScenarioArticle .gsMetroLine {
+  text-align: left;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gsScenarioArticle .gsMetroLine::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: #398b59;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.gsScenarioArticle .gsMetroLegend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gsScenarioArticle .gsMetroLegend::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  flex: 0 0 12px;
+}
+
+/* =========================
+   КНОПКА ВОЗВРАТА НАВЕРХ
+\========================= */
+
+
+
+
+
+
+
+/* =========================
+   МОБИЛЬНЫЕ УСТРОЙСТВА
+\========================= */
+
+@media (max-width: 600px) {
+
+  .gsScenarioArticle {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .gsScenarioArticle .gsReading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .gsScenarioArticle .gsReading > .gsBackButton {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+
+  .gsScenarioArticle .gsButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gsScenarioArticle .gsReading .gsButton {
+    min-height: 40px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  .gsScenarioArticle .gsButtons > .gsButton:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .gsScenarioArticle .gsAccordion > summary {
+    padding: 10px 12px;
+  }
+
+  .gsScenarioArticle .gsAccordionContent {
+    padding: 12px;
+  }
+
+  .gsScenarioArticle h3 {
+    font-size: 18px;
+  }
+
+  .gsScenarioArticle .gsIntroTitle {
+    padding: 10px 12px;
+  }
+
+  .gsScenarioArticle .gsObject {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .gsScenarioArticle .gsMetro > li {
+    padding-left: 32px;
+  }
+
+  .gsScenarioArticle .gsMetroName {
+    font-size: 15px;
+  }
+
+
+
+}
+
+.gsAladArticle{--accent:#c47a32;--text:#17202a;--muted:#5f5a55;--line:#d8cfc1;--bg:#f8f7f3;box-sizing:border-box;width:100%;max-width:900px;margin:0 auto;padding:0 0 24px;font-family:'Lora',Georgia,serif!important;color:var(--text);font-size:17px;line-height:1.75;overflow-wrap:break-word}
+.gsAladArticle *,.gsAladArticle *::before,.gsAladArticle *::after{box-sizing:border-box;font-family:'Lora',Georgia,serif!important}
+.gsAladArticle p{font:inherit;color:var(--muted);margin:0 0 15px;text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+.gsAladArticle p:last-child{margin-bottom:0}
+.gsAladArticle .gsAccordion,.gsAladArticle .gsIntro{border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:0 0 8px}
+.gsAladArticle .gsIntro{border-color:var(--accent)}
+.gsAladArticle .gsAccordion>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;color:var(--text);font:inherit;font-weight:500;list-style:none;cursor:pointer;transition:color .2s ease-in-out}
+.gsAladArticle .gsAccordion>summary::-webkit-details-marker{display:none}
+.gsAladArticle .gsAccordion>summary::after{content:'';flex:0 0 9px;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;color:var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s,color .2s;margin-right:3px}
+.gsAladArticle .gsAccordion[open]>summary::after{transform:translateY(2px) rotate(225deg);color:var(--accent)}
+.gsAladArticle .gsAccordion[open],.gsAladArticle .gsAccordion:hover{border-color:var(--accent)}
+.gsAladArticle .gsAccordion[open]>summary,.gsAladArticle .gsAccordion>summary:hover,.gsAladArticle .gsAccordion>summary:focus-visible{color:var(--accent)}
+.gsAladArticle .gsAccordion>summary:focus-visible,.gsAladArticle .gsButton:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.gsAladArticle .gsAccordionContent{padding:16px;border-top:1px solid var(--line)}
+.gsAladArticle h3{font-size:20px;color:var(--text);font-weight:600;line-height:1.35;margin:0 0 4px;text-align:left}
+.gsAladArticle .gsMeta{color:#77716a;font-size:14px;margin-bottom:12px;text-align:left}
+.gsAladArticle .gsHero{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.gsAladArticle .gsHero:last-child{border:0;padding:0;margin:0}
+.gsAladArticle ol,.gsAladArticle ul{padding-left:25px;margin:10px 0 15px;color:var(--muted)}
+.gsAladArticle li{margin:4px 0}
+.gsAladArticle .gsReading{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px 16px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.gsAladArticle .gsBackButton{flex-shrink:0}.gsAladArticle .gsButtons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
+.gsAladArticle .gsButton{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text)!important;font-size:16px;font-weight:400;line-height:1.2;text-decoration:none!important;transition:color .2s,border-color .2s}
+.gsAladArticle .gsButton:hover,.gsAladArticle .gsButton:focus-visible{color:var(--accent)!important;border-color:var(--accent)}
+.gsAladArticle .gsIntroTitle{margin:0;padding:12px 16px;color:var(--accent);font:inherit;font-weight:500;text-align:left}
+.gsAladArticle .gsNote{font-size:13px;text-align:left;color:var(--muted)}
+.gsAladArticle .gsObject{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:18px;padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.gsAladArticle .gsObject:last-child{padding:0;margin:0;border:0}
+.gsAladArticle .gsObjectIcon{display:block;width:100%;height:auto}
+.gsAladArticle .gsObject h3{margin-bottom:5px}
+.gsAladArticle .gsStoneOverview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 auto 18px;max-width:530px;text-align:center}
+.gsAladArticle .gsStoneOverview svg{display:block;width:100%;max-width:62px;margin:auto;height:auto}
+.gsAladArticle .gsStoneOverview span{display:block;font-size:12px;color:var(--muted)}
+.gsAladArticle .gsMap{margin:16px 0 20px;padding:12px;border:1px solid var(--line);border-radius:4px}
+.gsAladArticle .gsMap svg{display:block;width:100%;max-width:580px;margin:auto;height:auto}
+.gsAladArticle .gsMap figcaption{font-size:13px;text-align:center;color:var(--muted);margin-top:8px}
+.gsAladArticle .gsQuote{margin:10px 0 0;padding:8px 12px;border-left:2px solid var(--accent);color:var(--muted);font-style:italic}
+.gsAladArticle .gsTimeline{list-style:none!important;margin:15px 0;padding:0 0 0 8px;border-left:2px solid var(--line)}
+.gsAladArticle .gsTimeline li{position:relative;list-style:none!important;padding:0 0 16px 18px;margin:0}
+.gsAladArticle .gsTimeline li:last-child{padding-bottom:0}
+.gsAladArticle .gsTimeline li::before{content:'';position:absolute;left:-14px;top:9px;width:10px;height:10px;border:2px solid var(--accent);border-radius:50%;background:var(--bg)}
+.gsAladArticle .gsYear{display:block;font-weight:600;color:var(--accent)}
+/* =========================
+   КНОПКА ВОЗВРАТА НАВЕРХ
+\========================= */
+
+
+
+
+
+
+
+@media screen and (max-width: 600px) {
+
+
+}
+
+@media(max-width:600px){.gsAladArticle{font-size:16px;line-height:1.7}.gsAladArticle .gsAccordion>summary,.gsAladArticle .gsIntroTitle{padding:10px 12px}.gsAladArticle .gsAccordionContent{padding:12px}.gsAladArticle h3{font-size:18px}
+.gsAladArticle .gsReading {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.gsAladArticle .gsReading .gsButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+}
+.gsAladArticle .gsReading .gsButton {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 6px;
+  font-size: 14px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gsAladArticle .gsReading .gsButtons > .gsButton:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.gsAladArticle .gsObject{grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}.gsAladArticle .gsStoneOverview{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gsAladArticle .gsMap{padding:5px}}
+@media(prefers-reduced-motion:reduce){.gsAladArticle *,.gsAladArticle *::after{transition:none!important}}
+/* =========================
+   ТЕМАТИЧЕСКИЕ ГРУППЫ
+\========================= */
+.gsAladArticle .gsTopicGroup {
+  margin: 22px 0 0;
+}
+.gsAladArticle .gsTopicTitle {
+  margin: 0 0 10px;
+  padding: 0 2px;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .gsAladArticle .gsTopicGroup { margin-top: 18px; }
+  .gsAladArticle .gsTopicTitle { font-size: 16px; }
+}
+
+/* Горизонтальный постер книги */
+.gsAladArticle .gsBookBanner {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0 0 16px;
+}
+
+
+/* The two imported book pages only. The original general site styles are not changed. */
+.book-detail-page{box-sizing:border-box;width:100%;max-width:964px;margin:0 auto;padding:34px 32px 50px}
+.book-detail-page>.article-header{margin-bottom:22px;text-align:center}
+.book-detail-page>.article-header h1{font-family:Lora,Georgia,serif;font-size:clamp(25px,4vw,38px);line-height:1.25;margin:0;color:#17202a;font-weight:700}
+.gsScenarioArticle .gsButton[aria-disabled=true],.gsAladArticle .gsButton[aria-disabled=true]{opacity:.55;cursor:default;pointer-events:none}
+.gsAladArticle .gsBookSpacer{height:16px}
+@media(max-width:600px){.book-detail-page{padding:26px 15px 36px}}
+/* Safe visual editing: metadata stays separate from the imported body. */
+.rich-editor>.gsScenarioArticle,.rich-editor>.gsAladArticle{font-size:14px;line-height:1.6}
+.rich-editor .gsAccordion{overflow:visible}
+.rich-editor .gsIntro,.rich-editor .gsTopicGroup,.rich-editor .gsReading{min-width:0}
+

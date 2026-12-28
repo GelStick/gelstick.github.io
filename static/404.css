@@ -1,0 +1,469 @@
+
+
+
+/* ==========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================================== */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #efece5;
+}
+
+.gs404,
+.gs404 * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   ПОЛНОЭКРАННАЯ СТРАНИЦА
+========================================== */
+
+.gs404 {
+  --gs404-ink: #17202a;
+  --gs404-muted: #7a7770;
+  --gs404-accent: #c47a32;
+  --gs404-paper: #efece5;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100vw;
+  max-width: none;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* Выход за пределы контейнера Craftum */
+  margin-left: calc(50% - 50vw);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: var(--gs404-paper);
+  color: var(--gs404-ink);
+
+  font-family: "Lora", Georgia, serif;
+}
+
+/* ==========================================
+   ВНУТРЕННИЙ КОНТЕЙНЕР
+========================================== */
+
+.gs404__inner {
+  width: min(1120px, 100%);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+  padding: 40px 38px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.05fr);
+
+  align-items: center;
+  gap: 30px;
+}
+
+/* ==========================================
+   ТЕКСТОВАЯ ЧАСТЬ
+========================================== */
+
+.gs404__copy {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================
+   АНИМИРОВАННЫЕ ЦИФРЫ 404
+========================================== */
+
+.gs404__number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.015em;
+
+  margin: 0 0 14px;
+
+  color: var(--gs404-accent);
+
+  font-size: clamp(104px, 13vw, 175px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+
+.gs404__number span {
+  display: inline-block;
+
+  transform-origin: center 80%;
+
+  animation:
+    gs404DigitFloat
+    3.8s
+    ease-in-out
+    infinite;
+}
+
+.gs404__number span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.gs404__number span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.gs404__number span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes gs404DigitFloat {
+  0%, 15%, 65%, 100% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  36% {
+    transform:
+      translateY(-11px)
+      rotate(-3deg);
+  }
+
+  48% {
+    transform:
+      translateY(-5px)
+      rotate(2deg);
+  }
+}
+
+/* ==========================================
+   ЗАГОЛОВОК
+========================================== */
+
+.gs404__title {
+  margin: 0 0 18px;
+
+  max-width: 500px;
+
+  color: #17202a;
+
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(27px, 3.1vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   ОПИСАНИЕ
+========================================== */
+
+.gs404__description {
+  max-width: 410px;
+
+  margin: 0;
+
+  color: #7a7770;
+
+  font-family: "Lora", Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* ==========================================
+   КНОПКИ В СТИЛЕ ФИЛЬТРОВ GELSTICK
+========================================== */
+
+.gs404__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 30px;
+}
+
+.gs404__filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 8px;
+
+  border: 1px solid #d8cfc1;
+  border-radius: 4px;
+
+  background: #f8f7f3;
+
+  color: #17202a !important;
+
+  font-family: "Lora", Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+
+  white-space: nowrap;
+  text-decoration: none !important;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+/* Наведение */
+.gs404__filterButton:hover {
+  color: #c47a32 !important;
+  border-color: #c47a32;
+}
+
+/* Выделенная кнопка */
+.gs404__filterButton--primary {
+  color: #c47a32 !important;
+  border-color: #c47a32;
+}
+
+.gs404__filterButton:focus-visible {
+  outline: 2px solid #c47a32;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ПЕРСОНАЖ
+========================================== */
+
+.gs404__art {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ==========================================
+   СВЕЧЕНИЕ ЗА ПЕРСОНАЖЕМ
+========================================== */
+
+.gs404__halo {
+  position: absolute;
+  z-index: 0;
+
+  width: min(470px, 95%);
+  aspect-ratio: 1 / 1;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #f7e2c2 5%,
+    #f3dfc5 48%,
+    rgba(243, 223, 197, 0) 71%
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   ИЗОБРАЖЕНИЕ ПЕРСОНАЖА
+========================================== */
+
+.gs404__character {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  max-width: 535px;
+  height: auto;
+
+  max-height: min(72vh, 590px);
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 12px 12px rgba(41, 35, 30, 0.09)
+  );
+}
+
+/* ==========================================
+   ДЕКОРАТИВНЫЙ ЗНАК ВОПРОСА
+========================================== */
+
+.gs404__question {
+  position: absolute;
+  z-index: 2;
+
+  top: 6%;
+  right: 0;
+
+  color: #c47a32;
+
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(42px, 5vw, 73px);
+  font-weight: 700;
+  line-height: 1;
+
+  transform: rotate(12deg);
+}
+
+/* ==========================================
+   ПЛАНШЕТ
+========================================== */
+
+@media (max-width: 900px) {
+  .gs404__inner {
+    gap: 16px;
+    padding: 35px 24px;
+  }
+
+  .gs404__number {
+    font-size: clamp(90px, 12vw, 125px);
+  }
+
+  .gs404__character {
+    max-width: 460px;
+  }
+
+  .gs404__description {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================== */
+
+@media (max-width: 760px) {
+
+  .gs404__inner {
+    grid-template-columns: 1fr;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 30px 22px 20px;
+
+    gap: 14px;
+
+    text-align: center;
+    align-content: center;
+  }
+
+  .gs404__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gs404__number {
+    font-size: clamp(92px, 24vw, 140px);
+    margin-bottom: 12px;
+  }
+
+  .gs404__title {
+    font-size: clamp(25px, 6vw, 34px);
+    margin-bottom: 14px;
+  }
+
+  .gs404__description {
+    max-width: 370px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .gs404__actions {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .gs404__filterButton {
+    padding: 4px 8px;
+    font-size: 15px;
+  }
+
+  .gs404__art {
+    min-height: 0;
+  }
+
+  .gs404__character {
+    width: min(400px, 90%);
+    max-height: 38dvh;
+  }
+
+  .gs404__halo {
+    width: min(350px, 85%);
+  }
+
+  .gs404__question {
+    top: 5%;
+    right: 12%;
+    font-size: 46px;
+  }
+}
+
+/* ==========================================
+   МАЛЕНЬКИЕ ЭКРАНЫ
+========================================== */
+
+@media (max-width: 380px) {
+  .gs404__inner {
+    padding: 24px 14px;
+  }
+
+  .gs404__number {
+    font-size: 88px;
+  }
+
+  .gs404__title {
+    font-size: 24px;
+  }
+
+  .gs404__description {
+    font-size: 14px;
+  }
+
+  .gs404__filterButton {
+    font-size: 14px;
+  }
+
+  .gs404__character {
+    width: 85%;
+  }
+}
+
+/* ==========================================
+   ОТКЛЮЧЕНИЕ АНИМАЦИИ
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gs404__number span {
+    animation: none;
+  }
+
+  .gs404__filterButton {
+    transition: none;
+  }
+}
+

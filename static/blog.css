@@ -1,0 +1,234 @@
+
+
+
+:root {
+  --accent: #c47a32;
+  --muted: #77716a;
+  --line: #d8cfc1;
+}
+
+.postsSection {
+  margin: 0 auto;
+  padding: 40px;
+  max-width: 1200px;
+  font-family: "Lora", Georgia, serif !important;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.filtersWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filterButton {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #f8f7f3;
+  color: #17202a;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+.filterButton:hover,
+.filterButtonActive {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* =========================
+   POSTS GRID
+========================= */
+
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 34px;
+  margin-bottom: 40px;
+}
+
+.postWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.postImageWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.postImage {
+  width: 100%;
+}
+
+.postContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.postInfo {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.postTitle {
+  font-family: "Lora", Georgia, serif !important;
+}
+
+.postDescription {
+  color: #5f5a54;
+  text-align: justify;
+}
+
+.postReadMore {
+  position: relative;
+  margin: auto 12px 24px;
+  width: fit-content;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  transition: color 0.2s ease-in-out;
+}
+
+.postReadMore::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c47a32;
+  transition: width 0.2s ease-in-out;
+}
+
+.postReadMore:hover::after {
+  width: 100%;
+}
+
+.postsGridEmpty {
+  display: none;
+}
+
+.postsGridEmptyVisible {
+  display: block;
+  color: var(--muted);
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f8f7f3;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+.paginationButton:hover:not(:disabled),
+.paginationButtonActive {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.paginationButton:disabled {
+  visibility: hidden;
+  cursor: default;
+}
+
+.paginationDots {
+  min-width: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gelstick-muted);
+  font-size: 14px;
+}
+
+/* Начало кода кнопки */
+.backToTopButton {
+ position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dedbd4;
+  border-radius: 50%;
+  background: rgba(248, 247, 243, 0.9);
+  color: #17202a;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(34, 29, 22, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    transform 0.2s ease-in-out;  
+}
+
+.backToTopButton:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.backToTopButtonVisible {
+  opacity: 1;
+  pointer-events: initial;
+}
+/* Конец кода кнопки */
+
+@media screen and (max-width: 800px) {
+  .postsGrid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .postsSection {
+    padding: 24px;
+  }
+
+  .filtersWrapper {
+    flex-wrap: wrap;
+  }
+}

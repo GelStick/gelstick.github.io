@@ -1,0 +1,121 @@
+
+
+
+:root {
+  --accent: #c47a32;
+  --muted: #77716a;
+  --line: #d8cfc1;
+}
+
+/* =========================================================
+   Контейнер для карточек
+   ========================================================= */
+
+.mainPageSection {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* =========================================================
+   Карточки
+   ========================================================= */
+
+.mainPageCard {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(100% / 3 - 48px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background-image: url("https://274418.selcdn.ru/cv08300-33250f0d-0664-43fc-9dbf-9d89738d114e/uploads/801625/1e2d62d4-b2b2-4078-b39b-0fb8b74c9f88.webp");
+  background-size: cover;
+  box-shadow: 0 8px 22px rgba(34, 29, 22, 0.18);
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease-in-out,
+    box-shadow 0.25s ease-in-out;
+}
+
+.mainPageCard:hover {
+  transform: scale(1.035);
+  box-shadow: 0 14px 30px rgba(34, 29, 22, 0.16);
+}
+
+.mainPageCard:hover .mainPageCardText {
+  color: #c47a32;
+}
+
+.mainPageCardText {
+  padding: 0 24px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 36px;
+  line-height: 120%;
+  font-weight: 600;
+  color: #dedbd4;
+  text-align: center;
+  filter: drop-shadow(2px 4px 6px #000);
+  transition: color 0.3s ease-in-out;
+}
+
+/* Начало кода кнопки */
+.backToTopButton {
+ position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dedbd4;
+  border-radius: 50%;
+  background: rgba(248, 247, 243, 0.9);
+  color: #17202a;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(34, 29, 22, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    transform 0.2s ease-in-out;  
+}
+
+.backToTopButton:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.backToTopButtonVisible {
+  opacity: 1;
+  pointer-events: initial;
+}
+/* Конец кода кнопки */
+
+@media screen and (max-width: 1024px) {
+  .mainPageSection {
+    padding: 40px 20px;
+  }
+
+  .mainPageCard {
+    width: calc(50% - 48px)
+  }
+}
+
+@media (max-width: 640px) {
+  .mainPageCard {
+    width: 100%;
+  }
+}
