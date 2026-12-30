@@ -10,7 +10,7 @@
 
 .sliderSection {
   width: 100%;
-  font-family: "Lora", Georgia, serif;
+  font-family: "Lora","Lora Local",Georgia,serif;
 }
 
 .sliderWrapper {
@@ -82,7 +82,7 @@
 }
 
 .slideTitle {
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
   font-size: 25px;
   line-height: 1.35;
   font-weight: 600;

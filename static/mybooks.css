@@ -30,7 +30,7 @@
 .scenarioBookSection *::before,
 .scenarioBookSection *::after {
   box-sizing: border-box;
-  font-family: 'Lora', Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
 }
 
 /* =========================

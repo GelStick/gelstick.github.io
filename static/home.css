@@ -35,8 +35,8 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 12px;
-  background-image: var(--gs-default-tile,none);
-  background-size: cover;
+  background-color: #273c35;
+  isolation: isolate;
   box-shadow: 0 8px 22px rgba(34, 29, 22, 0.18);
   text-decoration: none;
 
@@ -56,13 +56,15 @@
 
 .mainPageCardText {
   padding: 0 24px;
-  font-family: "Lora", Georgia, serif;
+  font-family: "Lora","Lora Local",Georgia,serif;
   font-size: 36px;
   line-height: 120%;
   font-weight: 600;
   color: #dedbd4;
   text-align: center;
-  filter: drop-shadow(2px 4px 6px #000);
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 4px 6px #000;
   transition: color 0.3s ease-in-out;
 }
 

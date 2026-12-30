@@ -11,7 +11,7 @@ body {
   padding: 0;
   background: #efece5;
   color: #17202a;
-  font-family: "Lora", Georgia, serif;
+  font-family: "Lora","Lora Local",Georgia,serif;
 }
 
 html {
@@ -28,7 +28,7 @@ a {
   width: 100%;
   background: #f8f7f3;
   border-bottom: 1px solid #dedbd4;
-  font-family: "Lora", Georgia, serif;
+  font-family: "Lora","Lora Local",Georgia,serif;
 }
 
 .headerInner {

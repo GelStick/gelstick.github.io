@@ -11,7 +11,7 @@
   margin: 0 auto;
   padding: 40px;
   max-width: 1200px;
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
 }
 
 /* =========================
@@ -89,7 +89,7 @@
 }
 
 .postTitle {
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
 }
 
 .postDescription {

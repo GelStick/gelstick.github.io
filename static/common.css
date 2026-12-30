@@ -1,5 +1,5 @@
 :root{--accent:#c47a32;--muted:#77716a;--line:#d8cfc1}
-html,body{min-height:100%;margin:0}body{font-family:"Lora",Georgia,serif;color:#17202a}
+html,body{min-height:100%;margin:0}body{font-family:"Lora","Lora Local",Georgia,serif;color:#17202a}
 .public-layout{display:flex;flex-direction:column;min-height:100vh}.public-layout>main{flex:1}.footerWrapper{margin-top:auto}
 h1,h2,p{margin:0}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

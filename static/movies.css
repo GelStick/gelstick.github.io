@@ -13,7 +13,7 @@
   max-width: 1500px;
   margin: 0 auto;
   padding: 32px 32px;
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
 }
 
 .postsTopBlock {
@@ -95,7 +95,7 @@
 }
 
 .postTitle {
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
   font-size: 15px;
   overflow: hidden;
   display: -webkit-box;
@@ -198,7 +198,7 @@
   border-radius: 50%;
   background: #f8f7f3;
   color: var(--muted);
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora","Lora Local",Georgia,serif !important;
   font-size: 14px;
   cursor: pointer;
   transition: color 0.3s ease-in-out,

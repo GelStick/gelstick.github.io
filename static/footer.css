@@ -17,14 +17,14 @@
 
     text-align: center;
     color: var(--footer-text);
-    font-family: "Lora", Georgia, serif !important;
+    font-family: "Lora","Lora Local",Georgia,serif !important;
     font-size: 13px;
     line-height: 1.4;
   }
 
   .footerWrapper * {
     box-sizing: border-box;
-    font-family: "Lora", Georgia, serif !important;
+    font-family: "Lora","Lora Local",Georgia,serif !important;
   }
 
   .footerWrapper a {
