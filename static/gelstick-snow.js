@@ -9,7 +9,8 @@
 
     /* Количество частиц и распределение по слоям */
     const isMobile = window.innerWidth <= 768;
-    const snowCount = isMobile ? 36 : 80;
+    const reading = container.classList.contains("gsReadingSnow");
+    const snowCount = reading ? (isMobile ? 8 : 16) : (isMobile ? 36 : 80);
     const backCount = Math.round(snowCount * 0.30);
     const middleCount = Math.round(snowCount * 0.55);
 
@@ -77,6 +78,7 @@
         flake.innerHTML = createSnowflakeSVG(i % snowflakeForms.length);
       }
 
+      if (reading) { size *= 0.65; opacity *= 0.35; }
       if (isMobile) {
         size *= 0.85;
         sway *= 0.65;

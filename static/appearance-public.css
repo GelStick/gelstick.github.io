@@ -106,3 +106,7 @@ html.gsTheme,html.gsTheme body{background:var(--gs-background);color:var(--gs-te
 @media print {
   #gelstickSnow, .gsSnow.gsParticleImages { display: none; }
 }
+
+/* Keep custom decorations gentle while reading. */
+.gsReadingSnow.gsParticleImages {opacity:.23}
+@media(max-width:600px){.gsReadingSnow.gsParticleImages span:nth-child(n+5){display:none}}
