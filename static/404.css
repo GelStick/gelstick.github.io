@@ -467,3 +467,6 @@ body {
   }
 }
 
+
+/* Consistent prose alignment on narrow and wide screens. */
+.gs404__description {text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}

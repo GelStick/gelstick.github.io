@@ -161,3 +161,6 @@
   }
 }
 
+
+/* Consistent prose alignment on narrow and wide screens. */
+.slideText {text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}

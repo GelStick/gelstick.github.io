@@ -232,3 +232,6 @@
     flex-wrap: wrap;
   }
 }
+
+/* Consistent prose alignment on narrow and wide screens. */
+.postDescription {text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}

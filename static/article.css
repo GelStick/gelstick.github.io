@@ -4,7 +4,8 @@
 /* 3.3.1: a single 700px reading column (764px including desktop gutters). */
 .article-body > .article-cover{width:100%;height:auto}
 
-.article-body pre,.article-body blockquote,.article-body h2,.article-body h3 {text-align:left}
+.article-body pre,.article-body h2,.article-body h3 {text-align:left}
+.article-body,.article-body blockquote,.legacy-note p {text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
 
 /* Pasted text inherits the article typeface; emphasis and code retain their semantic styles. */
 .article-body :where(p,div,span,h2,h3,ul,ol,li,blockquote,a,b,strong,em,i,u,s,del){font-family:inherit!important}
